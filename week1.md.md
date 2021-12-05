@@ -1,0 +1,18 @@
+# 第一章習題
+
+## Not
+```hdl
+/**
+ * Not gate:
+ * out = not in
+ */
+
+CHIP Not {
+    IN in;
+    OUT out;
+
+    PARTS:
+    // Put your code here:
+    Nand(a=in, b=in, out=out);
+}
+```
