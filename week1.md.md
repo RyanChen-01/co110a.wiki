@@ -76,3 +76,44 @@ CHIP Xor {
 
 }
 ```
+
+## Mux
+```hdl
+/** 
+ * Multiplexor:
+ * out = a if sel == 0
+ *       b otherwise
+ */
+
+CHIP Mux {
+    IN a, b, sel;
+    OUT out;
+
+    PARTS:
+    // Put your code here:
+    Not(in=sel,out=nsel);
+    And(a=a,b=nsel,out=ansel);
+    And(a=b,b=sel,out=bsel);
+    Or(a=ansel,b=bsel,out=out);
+}
+```
+
+## DMux
+```hdl
+/**
+ * Demultiplexor:
+ * {a, b} = {in, 0} if sel == 0
+ *          {0, in} if sel == 1
+ */
+
+CHIP DMux {
+    IN in, sel;
+    OUT a, b;
+
+    PARTS:
+    // Put your code here:
+    Not(in=sel,out=nsel);
+    And(a=in,b=nsel,out=a);
+    And(a=in,b=sel,out=b);
+}
+```
