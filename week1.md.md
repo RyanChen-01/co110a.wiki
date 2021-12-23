@@ -117,3 +117,6 @@ CHIP DMux {
     And(a=in,b=sel,out=b);
 }
 ```
+
+補:./HardwareSimulator.sh(win)
+
