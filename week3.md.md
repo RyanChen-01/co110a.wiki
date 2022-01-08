@@ -91,3 +91,4 @@ CHIP Inc16 {
 ```
 ps.遞增器功能是+1，這裡可以把Half-Adder的b當成進位位元，
 而第一個Half-Adder的輸入b要永遠為1，這樣才能使整個電路+1
+參考:https://tomorrow0w0.gitbooks.io/nand2tetris-homework/content/chapter2/Inc16.html
