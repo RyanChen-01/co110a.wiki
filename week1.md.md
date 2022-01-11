@@ -118,5 +118,5 @@ CHIP DMux {
 }
 ```
 
-補:./HardwareSimulator.sh(win)
+補:./HardwareSimulator.bat(win)
 
