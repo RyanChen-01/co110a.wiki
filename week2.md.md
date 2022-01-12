@@ -173,7 +173,21 @@ CHIP Mux4Way16 {
     Mux16(a=outAB,b=outCD,s=sel[1],out=out);
 }
 ```
+## Mux8Way16
+```hdl
+CHIP Mux8Way16 {
+    IN a[16], b[16], c[16], d[16],
+       e[16], f[16], g[16], h[16],
+       sel[3];
+    OUT out[16];
 
+    PARTS:
+    // Put your code here:
+    Mux4Way16(a=a,b=b,c=c,d=d,sel[0]=sel[0],sel[1]=sel[1],out=out1);
+    Mux4Way16(a=e,b=f,c=g,d=h,sel[0]=sel[0],sel[1]=sel[1],out=out2);
+    Mux16(a=out1,b=out2,sel=sel[2],out=out);
+}
+```
 ## DMux4Way
 ```hdl
 CHIP DMux4Way {
