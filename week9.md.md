@@ -36,3 +36,5 @@ CHIP Computer {
     Memory(in=outM, load=writeM, address=addressM, out=memOut);
 }
 ```
+
+複製之資料來源:https://github.com/havivha/Nand2Tetris/blob/master/05/Computer.hdl
