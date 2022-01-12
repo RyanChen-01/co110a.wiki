@@ -31,12 +31,64 @@ CHIP RAM64 {
 ```
 ## RAM512
 ```hdl
+CHIP RAM512 {
+    IN in[16], load, address[9];
+    OUT out[16];
+
+    PARTS:
+    // Put your code here:
+    CHIP RAM4K {
+    IN in[16], load, address[12];
+    OUT out[16];
+
+    PARTS:
+    // Put your code here:
+    DMux8Way(in=load,sel=address[9..11],a=z1,b=z2,c=z3,d=z4,e=z5,f=z6,g=z7,h=z8);
+    RAM64(in=in,load=z1,address=address[0..8],out=out1);
+    RAM64(in=in,load=z2,address=address[0..8],out=out2);
+    RAM64(in=in,load=z3,address=address[0..8],out=out3);
+    RAM64(in=in,load=z4,address=address[0..8],out=out4);
+    RAM64(in=in,load=z5,address=address[0..8],out=out5);
+    RAM64(in=in,load=z6,address=address[0..8],out=out6);
+    RAM64(in=in,load=z7,address=address[0..8],out=out7);
+    RAM64(in=in,load=z8,address=address[0..8],out=out8);
+    Mux8Way16(a=out1,b=out2,c=out3,d=out4,e=out5,f=out6,g=out7,h=out8,sel=address[9..11],out=out);
 ```
 ## RAM4K
 ```hdl
+CHIP RAM4K {
+    IN in[16], load, address[12];
+    OUT out[16];
+
+    PARTS:
+    // Put your code here:
+    DMux8Way(in=load,sel=address[9..11],a=z1,b=z2,c=z3,d=z4,e=z5,f=z6,g=z7,h=z8);
+    RAM512(in=in,load=z1,address=address[0..8],out=out1);
+    RAM512(in=in,load=z2,address=address[0..8],out=out2);
+    RAM512(in=in,load=z3,address=address[0..8],out=out3);
+    RAM512(in=in,load=z4,address=address[0..8],out=out4);
+    RAM512(in=in,load=z5,address=address[0..8],out=out5);
+    RAM512(in=in,load=z6,address=address[0..8],out=out6);
+    RAM512(in=in,load=z7,address=address[0..8],out=out7);
+    RAM512(in=in,load=z8,address=address[0..8],out=out8);
+    Mux8Way16(a=out1,b=out2,c=out3,d=out4,e=out5,f=out6,g=out7,h=out8,sel=address[9..11],out=out);
+}
 ```
 ## RAM16K
 ```hdl
+CHIP RAM16K {
+    IN in[16], load, address[14];
+    OUT out[16];
+
+    PARTS:
+    // Put your code here:
+    DMux4Way(in=load,sel=address[12..13],a=z1,b=z2,c=z3,d=z4);
+    RAM4K(in=in,load=z1,address=address[0..11],out=o1);
+    RAM4K(in=in,load=z2,address=address[0..11],out=o2);
+    RAM4K(in=in,load=z3,address=address[0..11],out=o3);
+    RAM4K(in=in,load=z4,address=address[0..11],out=o4);
+    Mux4Way16(a=o1,b=o2,c=o3,d=o4,sel=address[12..13],out=out);
+}
 ```
 ## PC
 ```hdl
