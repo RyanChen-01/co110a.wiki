@@ -94,4 +94,4 @@ ps.遞增器功能是+1，這裡可以把Half-Adder的b當成進位位元，
 參考:https://tomorrow0w0.gitbooks.io/nand2tetris-homework/content/chapter2/Inc16.html
 
 ![](https://github.com/RyanChen-01/co110a/blob/master/%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B%E5%9C%96%E7%89%87/wee3.1.jpg)
-![](https://github.com/RyanChen-01/co110a/blob/master/%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B%E5%9C%96%E7%89%87/wee3.2.jpg)
+![](https://github.com/RyanChen-01/co110a/blob/master/%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B%E5%9C%96%E7%89%87/week3.2.jpg)
