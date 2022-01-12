@@ -69,4 +69,5 @@ CHIP CPU {
     PC(in=outRegA, load=jump2, inc=notJump2, reset=reset, out[0..14]=pc);
 }
 ```
+[image](https://github.com/RyanChen-01/co110a/blob/master/%E8%A8%88%E7%AE%97%E6%A9%9F%E7%B5%90%E6%A7%8B%E5%9C%96%E7%89%87/CPU.png)
 複製之資料來源:https://github.com/francoiswnel/Hack-Computer/blob/master/CPU.hdl
