@@ -10,6 +10,5 @@
 ### 也是讓電腦變快的原因:
  *性能天生比RISC-V強</p>
  
- 代表:X86架構(intel)
-
-##心得:
+ 代表:X86架構(intel但很多做的沒有比m1晶片優秀)
+## 資料來源:https://weikaiwei.com/riscv/riscv-1/
