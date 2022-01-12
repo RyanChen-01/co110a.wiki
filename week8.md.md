@@ -44,40 +44,29 @@ CHIP CPU {
     PARTS:
     // Put your code here:
     // get type of instruction
-    Not(in=instruction[15], out=Ainstruction);
-    Not(in=Ainstruction, out=Cinstruction);
-    
-    And(a=Cinstruction, b=instruction[5], out=ALUtoA);    // C-inst and dest to A-reg?
-    Mux16(a=instruction, b=ALUout, sel=ALUtoA, out=Aregin);
-    
-    Or(a=Ainstruction, b=ALUtoA, out=loadA);    // load A if A-inst or C-inst&dest to A-reg
-    ARegister(in=Aregin, load=loadA, out=Aout);
-    
-    Mux16(a=Aout, b=inM, sel=instruction[12], out=AMout);   // select A or M based on a-bit
-
-    And(a=Cinstruction, b=instruction[4], out=loadD);
-    DRegister(in=ALUout, load=loadD, out=Dout);    // load the D register from ALU
-    
-    ALU(x=Dout, y=AMout, zx=instruction[11], nx=instruction[10], 
-        zy=instruction[9], ny=instruction[8], f=instruction[7],
-        no=instruction[6], out=ALUout, zr=ZRout, ng=NGout); // calculate
-        
-    // Set outputs for writing memory
-    Or16(a=false, b=Aout, out[0..14]=addressM);
-    Or16(a=false, b=ALUout, out=outM);
-    And(a=Cinstruction, b=instruction[3], out=writeM);
-    
-    // calc PCload & PCinc - whether to load PC with A reg
-    And(a=ZRout, b=instruction[1], out=jeq);    // is zero and jump if zero
-    And(a=NGout, b=instruction[2], out=jlt);    // is neg and jump if neg
-    Or(a=ZRout, b=NGout, out=zeroOrNeg);
-    Not(in=zeroOrNeg, out=positive);            // is positive (not zero and not neg)
-    And(a=positive, b=instruction[0], out=jgt); // is pos and jump if pos
-    Or(a=jeq, b=jlt, out=jle);
-    Or(a=jle, b=jgt, out=jumpToA);              // load PC if cond met and jump if cond
-    And(a=Cinstruction, b=jumpToA, out=PCload); // Only jump if C instruction
-    Not(in=PCload, out=PCinc);                  // only inc if not load
-    PC(in=Aout, inc=PCinc, load=PCload, reset=reset, out[0..14]=pc);
+    Mux16(a=instruction, b=outALU, sel=instruction[15], out=outMux1);
+    And(a=instruction[3], b=instruction[15], out=writeM);
+    And(a=instruction[4], b=instruction[15], out=writeD);
+    And(a=instruction[5], b=instruction[15], out=insWriteA);
+    Not(in=instruction[15], out=addWriteA);
+    Or(a=insWriteA, b=addWriteA, out=writeA);
+    ARegister(in=outMux1, load=writeA, out[0..14]=addressM, out=outRegA);
+    Mux16(a=outRegA, b=inM, sel=instruction[12], out=outMux2);
+    DRegister(in=outALU, load=writeD, out=outRegD);
+    ALU(x=outRegD, y=outMux2, zx=instruction[11], nx=instruction[10], zy=instruction[9], ny=instruction[8], f=instruction[7], no=instruction[6], out=outALU, out=outM, zr=zero, ng=negative);
+    Not(in=zero, out=notZero);
+    Not(in=negative, out=notNegative);
+    And(a=notZero, b=notNegative, out=positive);
+    And(a=instruction[0], b=instruction[15], out=insJumpPos);
+    And(a=instruction[1], b=instruction[15], out=insJumpZero);
+    And(a=instruction[2], b=instruction[15], out=insJumpNeg);
+    And(a=insJumpPos, b=positive, out=jumpPos);
+    And(a=insJumpZero, b=zero, out=jumpZero);
+    And(a=insJumpNeg, b=negative, out=jumpNeg);
+    Or(a=jumpPos, b=jumpZero, out=jump1);
+    Or(a=jump1, b=jumpNeg, out=jump2);
+    Not(in=jump2, out=notJump2);
+    PC(in=outRegA, load=jump2, inc=notJump2, reset=reset, out[0..14]=pc);
 }
 ```
-複製之資料來源:https://github.com/havivha/Nand2Tetris/blob/master/05/CPU.hdl
+複製之資料來源:https://github.com/francoiswnel/Hack-Computer/blob/master/CPU.hdl
